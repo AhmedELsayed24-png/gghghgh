@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arabic-English Translator</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+<div class="container mt-4">
+    <header class="mb-4 text-center">
+        <h1 class="display-5">
+            <i class="fas fa-language text-info me-2"></i> Arabic-English Translator
+        </h1>
+        <p class="text-muted">Translate between Arabic and English with ease</p>
+    </header>
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row mb-3">
+                <!-- Source language selector -->
+                <div class="col-md-6 d-flex align-items-center pb-2">
+                    <div class="form-check form-check-inline">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="sourceLanguage"
+                            id="sourceArabic"
+                            value="ar"
+                        />
+                        <label class="form-check-label" for="sourceArabic">Arabic</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="sourceLanguage"
+                            id="sourceEnglish"
+                            value="en"
+                            checked
+                        />
+                        <label class="form-check-label" for="sourceEnglish">English</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="sourceLanguage"
+                            id="sourceAuto"
+                            value="auto"
+                        />
+                        <label class="form-check-label" for="sourceAuto">Detect Language</label>
+                    </div>
+                </div>
+                <!-- Language swap button -->
+                <div class="col-md-1 d-flex justify-content-center align-items-center pb-2">
+                    <button id="swapLanguages" class="btn btn-outline-secondary btn-sm" title="Swap Languages">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                </div>
+                <!-- Target language selector -->
+                <div class="col-md-5 d-flex align-items-center pb-2">
+                    <div class="form-check form-check-inline">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="targetLanguage"
+                            id="targetArabic"
+                            value="ar"
+                            checked
+                        />
+                        <label class="form-check-label" for="targetArabic">Arabic</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="targetLanguage"
+                            id="targetEnglish"
+                            value="en"
+                        />
+                        <label class="form-check-label" for="targetEnglish">English</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <!-- Source text area -->
+                <div class="col-md-6 mb-3">
+                    <div class="form-floating">
+                        <textarea
+                            class="form-control"
+                            id="sourceText"
+                            style="height: 200px"
+                            dir="auto"
+                            placeholder="Enter text to translate"
+                        ></textarea>
+                        <label for="sourceText">Enter text to translate</label>
+                    </div>
+                    <div class="d-flex justify-content-between mt-2">
+                        <button id="clearSource" class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                        <button id="voiceInput" class="btn btn-sm btn-outline-primary" title="Voice Input">
+                            <i class="fas fa-microphone"></i> Speak
+                        </button>
+                        <button id="translateButton" class="btn btn-info">
+                            <i class="fas fa-language"></i> Translate
+                        </button>
+                    </div>
+                    <div id="detectedLanguage" class="mt-2 small text-muted"></div>
+                </div>
+                <!-- Target text area -->
+                <div class="col-md-6 mb-3">
+                    <div class="form-floating">
+                        <textarea
+                            class="form-control"
+                            id="targetText"
+                            style="height: 200px"
+                            dir="auto"
+                            placeholder="Translation"
+                            readonly
+                        ></textarea>
+                        <label for="targetText">Translation</label>
+                    </div>
+                    <div class="d-flex justify-content-between mt-2">
+                        <span id="translationStatus" class="small text-muted"></span>
+                        <button id="copyTranslation" class="btn btn-sm btn-outline-info" title="Copy Translation">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="errorAlert" class="alert alert-danger d-none" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        <span id="errorMessage">Translation error</span>
+    </div>
+    <footer class="text-center text-muted small mb-4">
+        <p>Powered by Flask and Google Translate API</p>
+    </footer>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
